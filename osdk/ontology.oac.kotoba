@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2514
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityapplicationsprogramming.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2514")
+  (:iri-base "https://itonami.cloud/ns/community-applications-programming#")
+
+  (class :community-applications-programming/RequirementTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/ticketId)
+    (:required [:community-applications-programming/ticketId :community-applications-programming/title :community-applications-programming/description :community-applications-programming/priority :community-applications-programming/registeredAt :community-applications-programming/isActive])
+    (:invariant "Every advisor opinion must be generated before the governor decision for the same change.")
+    (:meaning "Evaluates code changes within the langgraph StateGraph and produces risk assessments and recommendations before governance."))
+
+  (class :community-applications-programming/CodeChange
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/changeId)
+    (:required [:community-applications-programming/changeId :community-applications-programming/commitSha :community-applications-programming/summary :community-applications-programming/filesTouched :community-applications-programming/submittedAt :community-applications-programming/isApproved :community-applications-programming/ticketId :community-applications-programming/runId :community-applications-programming/decisionId :community-applications-programming/opinionId])
+    (:invariant "A governor decision must never commit a change lacking both a registered requirement ticket and a green commit-scoped test run.")
+    (:meaning "Executes the langgraph StateGraph pipeline (intake → advise → govern → decide → commit/hold) with human-approval interrupt capability."))
+
+  (class :community-applications-programming/TestRun
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/runId)
+    (:required [:community-applications-programming/runId :community-applications-programming/commitSha :community-applications-programming/status :community-applications-programming/assertionCount :community-applications-programming/passedCount :community-applications-programming/executedAt])
+    (:invariant "A test run is valid evidence only if its commitSha matches the CodeChange's commitSha and its status is green.")
+    (:meaning "Enforces that test evidence is bound to the exact commit SHA being submitted, preventing stale or mismatched evidence."))
+
+  (class :community-applications-programming/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/decisionId)
+    (:required [:community-applications-programming/decisionId :community-applications-programming/outcome :community-applications-programming/confidence :community-applications-programming/rationale :community-applications-programming/decidedAt :community-applications-programming/requiresHumanApproval :community-applications-programming/entryId])
+    (:invariant "Every CodeChange must have exactly one linked RequirementTicket; changes without a ticket are rejected at intake.")
+    (:meaning "Guarantees that no code change exists without a registered requirement ticket as its basis."))
+
+  (class :community-applications-programming/AdvisorOpinion
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/opinionId)
+    (:required [:community-applications-programming/opinionId :community-applications-programming/recommendation :community-applications-programming/riskScore :community-applications-programming/suggestedFixes :community-applications-programming/generatedAt])
+    (:invariant "Each AuditLedgerEntry's payloadHash must be verifiable against the preceding entry's hash, forming a tamper-evident chain.")
+    (:meaning "Maintains an append-only, hash-chained ledger of all governance events for full traceability."))
+
+  (class :community-applications-programming/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-applications-programming/DomainGovernedArtifact])
+    (:primary-key :community-applications-programming/entryId)
+    (:required [:community-applications-programming/entryId :community-applications-programming/eventType :community-applications-programming/actorId :community-applications-programming/payloadHash :community-applications-programming/recordedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing governance events for traceability."))
+
+  (relation :community-applications-programming/ticketBasisForChange
+    (:from :community-applications-programming/RequirementTicket)
+    (:to :community-applications-programming/CodeChange)
+    (:foreign-key :community-applications-programming/ticketId))
+
+  (relation :community-applications-programming/testEvidenceForChange
+    (:from :community-applications-programming/TestRun)
+    (:to :community-applications-programming/CodeChange)
+    (:foreign-key :community-applications-programming/runId))
+
+  (relation :community-applications-programming/governorDecisionForChange
+    (:from :community-applications-programming/GovernorDecision)
+    (:to :community-applications-programming/CodeChange)
+    (:foreign-key :community-applications-programming/decisionId))
+
+  (relation :community-applications-programming/advisorOpinionForChange
+    (:from :community-applications-programming/AdvisorOpinion)
+    (:to :community-applications-programming/CodeChange)
+    (:foreign-key :community-applications-programming/opinionId))
+
+  (relation :community-applications-programming/ledgerEntryForDecision
+    (:from :community-applications-programming/AuditLedgerEntry)
+    (:to :community-applications-programming/GovernorDecision)
+    (:foreign-key :community-applications-programming/entryId))
+
+  (action :community-applications-programming/register-requirement-ticket
+    (:target :community-applications-programming/RequirementTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new requirement ticket in the system, making it available as a basis for code changes."))
+
+  (action :community-applications-programming/submit-code-change
+    (:target :community-applications-programming/CodeChange)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a code change for governance, requiring a linked requirement ticket and commit-scoped test evidence."))
+
+  (action :community-applications-programming/record-test-run
+    (:target :community-applications-programming/TestRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a test execution result, capturing status, assertion counts, and the target commit SHA."))
+
+  (action :community-applications-programming/execute-governor-decision
+    (:target :community-applications-programming/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the langgraph governor pipeline (intake → advise → govern → decide) and produces a commit or hold outcome."))
+
+  (action :community-applications-programming/approve-human-interrupt
+    (:target :community-applications-programming/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provides human approval for a governor decision that requires a human-approval interrupt before proceeding."))
+
+  (action :community-applications-programming/append-audit-ledger-entry
+    (:target :community-applications-programming/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger for traceability of governance events."))
+
+)
