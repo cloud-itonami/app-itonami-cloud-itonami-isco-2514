@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CodeChange } from './CodeChange.js';
+import type { Isco2514SchemeEntry } from './Isco2514SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RequirementTicket {
+export namespace Isco2514Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'priority'
-    | 'registeredAt'
-    | 'ticketId'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly changes: CodeChange.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2514SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Description'
+     *   display name: 'CreatedAt'
      */
-    readonly description: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace RequirementTicket {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'ReceiptId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TicketId'
+     *   display name: 'RootCid'
      */
-    readonly ticketId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'SchemeEntryId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace RequirementTicket {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RequirementTicket, RequirementTicket.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2514Receipt, Isco2514Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RequirementTicket.Props = keyof RequirementTicket.Props,
-  > = $Osdk.Instance<RequirementTicket, OPTIONS, K>;
+    K extends keyof Isco2514Receipt.Props = keyof Isco2514Receipt.Props,
+  > = $Osdk.Instance<Isco2514Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RequirementTicket.Props = keyof RequirementTicket.Props,
+    K extends keyof Isco2514Receipt.Props = keyof Isco2514Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RequirementTicket extends $ObjectTypeDefinition {
+export interface Isco2514Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RequirementTicket';
-  primaryKeyApiName: 'ticketId';
+  apiName: 'Isco2514Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RequirementTicket.ObjectSet;
-    props: RequirementTicket.Props;
-    linksType: RequirementTicket.Links;
-    strictProps: RequirementTicket.StrictProps;
-    requiredProps: 'ticketId';
-    apiName: 'RequirementTicket';
-    description: 'A registered ticket that serves as the sole basis for any code change. No change may be submitted without citing a registered ticket.';
-    displayName: 'Requirement Ticket';
+    objectSet: Isco2514Receipt.ObjectSet;
+    props: Isco2514Receipt.Props;
+    linksType: Isco2514Receipt.Links;
+    strictProps: Isco2514Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2514Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2514.';
+    displayName: 'ISCO-2514 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface RequirementTicket extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      changes: $ObjectMetadata.Link<CodeChange, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2514SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ticketId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface RequirementTicket extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'ReceiptId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TicketId'
+       *   display name: 'RootCid'
        */
-      ticketId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'SchemeEntryId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface RequirementTicket extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RequirementTicket';
+    rid: 'ri.Isco2514Receipt';
     status: 'ACTIVE';
-    titleProperty: 'ticketId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RequirementTicket = {
+export const Isco2514Receipt = {
   type: 'object',
-  apiName: 'RequirementTicket',
+  apiName: 'Isco2514Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ticketId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RequirementTicket',
+    rid: 'ri.Isco2514Receipt',
   },
-} satisfies RequirementTicket & { internalDoNotUseMetadata: { rid: string } } as RequirementTicket;
+} satisfies Isco2514Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2514Receipt;

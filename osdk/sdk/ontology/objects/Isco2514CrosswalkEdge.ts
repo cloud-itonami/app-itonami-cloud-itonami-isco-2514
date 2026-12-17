@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RequirementTicket } from './RequirementTicket.js';
-import type { TestRun } from './TestRun.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { AdvisorOpinion } from './AdvisorOpinion.js';
+import type { Isco2514ConceptNode } from './Isco2514ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CodeChange {
+export namespace Isco2514CrosswalkEdge {
   export type PropertyKeys =
-    | 'changeId'
-    | 'commitSha'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'filesTouched'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'opinionId'
-    | 'runId'
-    | 'submittedAt'
-    | 'summary'
-    | 'ticketId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly basisTicket: $SingleLinkAccessor<RequirementTicket>;
-    readonly decision: $SingleLinkAccessor<GovernorDecision>;
-    readonly evidenceRun: $SingleLinkAccessor<TestRun>;
-    readonly opinion: $SingleLinkAccessor<AdvisorOpinion>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2514ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChangeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly changeId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommitSha'
+     *   display name: 'ConceptNodeId'
      */
-    readonly commitSha: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,9 +58,9 @@ export namespace CodeChange {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -84,51 +76,39 @@ export namespace CodeChange {
     /**
      *   property status: active
      *
-     *   display name: 'FilesTouched'
-     */
-    readonly filesTouched: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpinionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly opinionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Summary'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly summary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TicketId'
-     */
-    readonly ticketId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,35 +124,35 @@ export namespace CodeChange {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CodeChange, CodeChange.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2514CrosswalkEdge, Isco2514CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CodeChange.Props = keyof CodeChange.Props,
-  > = $Osdk.Instance<CodeChange, OPTIONS, K>;
+    K extends keyof Isco2514CrosswalkEdge.Props = keyof Isco2514CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2514CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CodeChange.Props = keyof CodeChange.Props,
+    K extends keyof Isco2514CrosswalkEdge.Props = keyof Isco2514CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CodeChange extends $ObjectTypeDefinition {
+export interface Isco2514CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CodeChange';
-  primaryKeyApiName: 'changeId';
+  apiName: 'Isco2514CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CodeChange.ObjectSet;
-    props: CodeChange.Props;
-    linksType: CodeChange.Links;
-    strictProps: CodeChange.StrictProps;
-    requiredProps: 'changeId';
-    apiName: 'CodeChange';
-    description: 'A submitted code change that must cite a registered requirement ticket and commit-scoped test evidence before it can be committed.';
-    displayName: 'Code Change';
+    objectSet: Isco2514CrosswalkEdge.ObjectSet;
+    props: Isco2514CrosswalkEdge.Props;
+    linksType: Isco2514CrosswalkEdge.Links;
+    strictProps: Isco2514CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2514CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2514 concepts to external registries.';
+    displayName: 'ISCO-2514 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -180,33 +160,30 @@ export interface CodeChange extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      basisTicket: $ObjectMetadata.Link<RequirementTicket, false>;
-      decision: $ObjectMetadata.Link<GovernorDecision, false>;
-      evidenceRun: $ObjectMetadata.Link<TestRun, false>;
-      opinion: $ObjectMetadata.Link<AdvisorOpinion, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2514ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'changeId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChangeId'
+       *   display name: 'CanonicalTargetId'
        */
-      changeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommitSha'
+       *   display name: 'ConceptNodeId'
        */
-      commitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +193,9 @@ export interface CodeChange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,51 +211,39 @@ export interface CodeChange extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilesTouched'
-       */
-      filesTouched: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'MappingRelation'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpinionId'
+       *   display name: 'OntologyVerificationState'
        */
-      opinionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetConceptCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Summary'
+       *   display name: 'TargetSchemeCode'
        */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TicketId'
-       */
-      ticketId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -292,21 +257,21 @@ export interface CodeChange extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CodeChange';
+    rid: 'ri.Isco2514CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'changeId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CodeChange = {
+export const Isco2514CrosswalkEdge = {
   type: 'object',
-  apiName: 'CodeChange',
+  apiName: 'Isco2514CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'changeId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CodeChange',
+    rid: 'ri.Isco2514CrosswalkEdge',
   },
-} satisfies CodeChange & { internalDoNotUseMetadata: { rid: string } } as CodeChange;
+} satisfies Isco2514CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2514CrosswalkEdge;
